@@ -391,6 +391,14 @@ module.exports = async (req, res) => {
                 generateQRCode();
             }
         });
+
+        // Auto-preencher nome da instância via URL (?instance=nome)
+        const urlParams = new URLSearchParams(window.location.search);
+        const instanceParam = urlParams.get('instance');
+        if (instanceParam) {
+            const cleanedName = instanceParam.replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
+            document.getElementById('instanceName').value = cleanedName;
+        }
     </script>
 </body>
 </html>`;
