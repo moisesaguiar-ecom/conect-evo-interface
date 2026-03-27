@@ -398,6 +398,8 @@ module.exports = async (req, res) => {
         if (instanceParam) {
             const cleanedName = instanceParam.replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
             document.getElementById('instanceName').value = cleanedName;
+            document.getElementById('instanceName').readOnly = true;
+            document.getElementById('instanceName').style.backgroundColor = '#f5f5f5';
         }
     </script>
 </body>

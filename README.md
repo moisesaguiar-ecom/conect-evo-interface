@@ -9,7 +9,8 @@ conect-evolution-api-front/
 ├── api/
 │   ├── index.js              # Página HTML principal
 │   ├── criar-instancia.js    # API: Cria nova instância
-│   └── atualizar-qr-code.js  # API: Atualiza QR code
+│   ├── atualizar-qr-code.js  # API: Atualiza QR code
+│   └── connection-state.js   # API: Verifica estado da conexão
 ├── lib/
 │   └── evolution-api.js      # Helper para Evolution API
 ├── public/                    # Arquivos estáticos (opcional)
@@ -46,7 +47,19 @@ vercel
 2. Digite o nome da instância
 3. Clique em "Gerar QR Code"
 4. Escaneie o QR Code com o WhatsApp
-5. O QR Code é atualizado automaticamente a cada 30 segundos
+5. Aguarde a confirmação de conexão (tela verde com "WhatsApp Conectado!")
+
+### Link com Nome Pré-preenchido
+
+Você pode enviar um link com o nome da instância já preenchido via parâmetro URL:
+
+```
+https://seu-site.vercel.app/?instance=nome-do-cliente
+```
+
+Exemplo: `https://seu-site.vercel.app/?instance=loja-joao`
+
+O campo será preenchido automaticamente e **bloqueado para edição**, garantindo que o cliente use exatamente o nome definido por você.
 
 ## Endpoints da API
 
