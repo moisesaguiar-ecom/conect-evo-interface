@@ -20,6 +20,10 @@
       "dest": "/api/atualizar-qr-code.js"
     },
     {
+      "src": "/api/connection-state",
+      "dest": "/api/connection-state.js"
+    },
+    {
       "src": "/",
       "dest": "/api/index.js"
     },

@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de QR Code - Evolution API</title>
+    <title>Conexão Whatsapp - Evolution API</title>
     <style>
         * {
             box-sizing: border-box;
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f0f2f5;
         }
         .container {
             background-color: white;
@@ -63,15 +63,15 @@ module.exports = async (req, res) => {
         }
         input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            border-color: #25D366;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
         }
         input::placeholder {
             color: #999;
         }
         button {
             width: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #25D366;
             color: white;
             border: none;
             padding: 0.875rem 1.5rem;
@@ -79,11 +79,12 @@ module.exports = async (req, res) => {
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
         }
         button:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            background: #20bd5a;
         }
         button:disabled {
             background: #ccc;
@@ -111,7 +112,7 @@ module.exports = async (req, res) => {
         }
         .loader {
             border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
+            border-top: 4px solid #25D366;
             border-radius: 50%;
             width: 40px;
             height: 40px;
@@ -140,6 +141,38 @@ module.exports = async (req, res) => {
             color: #060;
             display: block;
         }
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(21, 87, 36, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(21, 87, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(21, 87, 36, 0); }
+        }
+        .connected-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .connected-icon {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+        .connected-title {
+            color: #155724;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .connected-subtitle {
+            color: #28a745;
+            font-size: 0.95rem;
+        }
         .footer {
             margin-top: 1.5rem;
             padding-top: 1rem;
@@ -153,9 +186,14 @@ module.exports = async (req, res) => {
     <div class="container">
         <div class="logo">
             <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="50" cy="50" r="45" fill="#25D366"/>
-                <path d="M25 50 Q50 25 75 50 Q50 75 25 50" fill="white"/>
-                <circle cx="50" cy="50" r="10" fill="#25D366"/>
+                <!-- Smartphone outline -->
+                <rect x="25" y="10" width="50" height="80" rx="8" fill="#25D366"/>
+                <rect x="28" y="15" width="44" height="60" rx="2" fill="#ffffff"/>
+                <!-- WhatsApp icon inside phone -->
+                <circle cx="50" cy="42" r="18" fill="#25D366"/>
+                <path d="M50 28c-7.7 0-14 6.3-14 14c0 2.8 0.8 5.4 2.3 7.6L37 54l4.6-1.5c2.1 1.1 4.5 1.8 7 1.8c7.7 0 14-6.3 14-14S57.7 28 50 28z M54.5 49.2c-0.5 0.5-1.5 0.8-2.5 1.2c-1 0.4-3.3 0.3-5.5-0.8c-1.8-0.9-3.3-2.5-4.3-4.5c-0.5-1-0.8-2-0.8-3c0-1.3 0.6-2.4 1.4-3.2c0.5-0.5 1.1-0.6 1.5-0.6c0.4 0 0.8 0 1.1 0.1c0.3 0.1 0.7 0.5 0.9 1.1l1.2 2.9c0.1 0.3 0.1 0.6 0 0.9c-0.2 0.4-0.4 0.6-0.6 0.9c-0.2 0.3-0.5 0.5-0.3 0.9c0.2 0.4 1 1.6 2.2 2.6c1.5 1.3 2.7 1.7 3.1 1.9c0.4 0.2 0.6 0.1 0.8-0.1c0.2-0.2 0.9-1.1 1.2-1.5c0.3-0.4 0.5-0.3 0.9-0.2c0.4 0.1 2.2 1 2.6 1.2c0.4 0.2 0.6 0.3 0.7 0.4c0.1 0.1 0.1 0.7-0.1 1.4c-0.2 0.7-1.3 1.5-2 2z" fill="#ffffff"/>
+                <!-- Phone home button -->
+                <circle cx="50" cy="80" r="4" fill="#ffffff"/>
             </svg>
         </div>
         <h1>Gerador de QR Code</h1>
@@ -173,6 +211,11 @@ module.exports = async (req, res) => {
         <div id="qrcode"></div>
         <div id="timer"></div>
         <div id="status" class="status"></div>
+        <div id="connected-screen" class="connected-screen">
+            <div class="connected-icon">✓</div>
+            <div class="connected-title">WhatsApp Conectado!</div>
+            <div class="connected-subtitle">Instância <strong id="connected-instance"></strong> pronta para uso</div>
+        </div>
 
         <div class="footer">
             Powered by Evolution API
@@ -181,8 +224,10 @@ module.exports = async (req, res) => {
 
     <script>
         let timerInterval;
+        let statusCheckInterval;
         let timeLeft = 30;
         let currentInstanceName = '';
+        let isConnected = false;
 
         function showStatus(message, isError = false) {
             const statusEl = document.getElementById('status');
@@ -195,6 +240,48 @@ module.exports = async (req, res) => {
             statusEl.className = 'status';
         }
 
+        function showConnectedScreen(instanceName) {
+            isConnected = true;
+            // Parar timers
+            clearInterval(timerInterval);
+            clearInterval(statusCheckInterval);
+
+            // Esconder elementos do QR code
+            document.getElementById('qrcode').style.display = 'none';
+            document.getElementById('timer').style.display = 'none';
+            document.getElementById('status').style.display = 'none';
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('generateButton').style.display = 'none';
+
+            // Mostrar tela de sucesso
+            const connectedScreen = document.getElementById('connected-screen');
+            document.getElementById('connected-instance').textContent = instanceName;
+            connectedScreen.style.display = 'flex';
+        }
+
+        async function checkConnectionStatus(instanceName) {
+            if (isConnected) return;
+
+            try {
+                const response = await fetch('/api/connection-state', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ instanceName: instanceName }),
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.state === 'open') {
+                    showConnectedScreen(instanceName);
+                }
+            } catch (error) {
+                console.error('Erro ao verificar status:', error);
+                // Não mostrar erro para o usuário, apenas logar
+            }
+        }
+
         async function generateQRCode() {
             const instanceName = document.getElementById('instanceName').value.trim();
 
@@ -205,9 +292,23 @@ module.exports = async (req, res) => {
 
             // Limpar nome da instância (remover espaços e caracteres especiais)
             currentInstanceName = instanceName.replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
+            isConnected = false;
+
+            // Resetar interface
+            document.getElementById('qrcode').style.display = 'flex';
+            document.getElementById('timer').style.display = 'block';
+            document.getElementById('status').style.display = 'none';
+            document.getElementById('connected-screen').style.display = 'none';
+            document.getElementById('generateButton').style.display = 'block';
 
             hideStatus();
             await fetchAndDisplayQRCode(currentInstanceName, true);
+
+            // Iniciar verificação de status a cada 3 segundos
+            clearInterval(statusCheckInterval);
+            statusCheckInterval = setInterval(() => {
+                checkConnectionStatus(currentInstanceName);
+            }, 3000);
 
             // Reset e iniciar timer
             clearInterval(timerInterval);
@@ -263,12 +364,14 @@ module.exports = async (req, res) => {
         }
 
         async function updateQRCode() {
-            if (currentInstanceName) {
+            if (currentInstanceName && !isConnected) {
                 await fetchAndDisplayQRCode(currentInstanceName, false);
             }
         }
 
         function updateTimer() {
+            if (isConnected) return;
+
             const timerElement = document.getElementById('timer');
 
             if (timeLeft > 0) {
