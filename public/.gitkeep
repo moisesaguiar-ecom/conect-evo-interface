@@ -1,0 +1,2 @@
+# Este diretório contém arquivos estáticos
+# O HTML principal é servido pela API em api/index.js

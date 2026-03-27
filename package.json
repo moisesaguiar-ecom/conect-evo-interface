@@ -1,0 +1,24 @@
+{
+  "name": "conect-evolution-api-front",
+  "version": "1.0.0",
+  "description": "Frontend para gerenciamento de instancias Evolution API",
+  "main": "api/index.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build required'",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "engines": {
+    "node": ">=18.x"
+  },
+  "keywords": [
+    "evolution-api",
+    "whatsapp",
+    "qr-code",
+    "vercel"
+  ],
+  "license": "MIT"
+}
