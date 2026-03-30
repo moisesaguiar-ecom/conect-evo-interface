@@ -196,7 +196,7 @@ module.exports = async (req, res) => {
                 <circle cx="50" cy="80" r="4" fill="#ffffff"/>
             </svg>
         </div>
-        <h1>Gerador de QR Code</h1>
+        <h1>WhatsApp</h1>
         <p class="subtitle">Conecte seu WhatsApp à Evolution API</p>
 
         <div class="input-group">
@@ -218,7 +218,7 @@ module.exports = async (req, res) => {
         </div>
 
         <div class="footer">
-            Powered by Evolution API
+            Powered by Waage Solutions AI
         </div>
     </div>
 
