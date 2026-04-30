@@ -14,6 +14,539 @@
   "bindings": [],
   "auditLogs": [
     {
+      "id": "f040ed32-4c41-49f8-b9b1-9fea30be44b4",
+      "timestamp": "2026-04-30T15:31:26.540Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "f8c57385-308e-4d03-b32d-98114361e475",
+      "timestamp": "2026-04-30T15:31:02.496Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "902e8ce5-0f1d-460e-ad06-06fa407b51a0",
+      "timestamp": "2026-04-30T15:30:02.466Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "e26b8742-5bf7-4ba1-bd8d-bba0aa99097f",
+      "timestamp": "2026-04-30T15:29:02.458Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "0ee943ce-8d38-46d0-b555-1a10973326df",
+      "timestamp": "2026-04-30T15:28:02.450Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "281a5257-34c5-40d3-9bdf-5d2d525f5e0e",
+      "timestamp": "2026-04-30T15:27:02.450Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "8dbb08c4-27b6-48da-a134-644fb4659ae3",
+      "timestamp": "2026-04-30T15:26:02.455Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "08e70817-9872-43c3-945d-ba6e974202a2",
+      "timestamp": "2026-04-30T15:25:02.452Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "707db70c-bbc8-4f85-bdc1-0159396b9035",
+      "timestamp": "2026-04-30T15:24:02.449Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "55771ea2-0037-4893-9c8f-a300a2cfa9c0",
+      "timestamp": "2026-04-30T15:23:02.452Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "9c1bb27b-19ce-44c6-8b95-92eaf83b0b29",
+      "timestamp": "2026-04-30T15:23:02.450Z",
+      "actorId": "client",
+      "action": "instance.refreshQr",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao conectar instância: fetch failed"
+      }
+    },
+    {
+      "id": "8d55980a-d4b5-497f-829b-51e803a892c6",
+      "timestamp": "2026-04-30T15:22:02.451Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "ce79b159-972f-493a-8566-a5693219f86f",
+      "timestamp": "2026-04-30T15:21:02.455Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "90f28f1b-e19c-4e9b-a976-2682da29080f",
+      "timestamp": "2026-04-30T15:20:02.443Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "e9ac55fa-b74b-4778-9d6a-d4f1c1266929",
+      "timestamp": "2026-04-30T15:19:02.451Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "5455458c-9e6f-4f69-abae-4179b95c7260",
+      "timestamp": "2026-04-30T15:18:02.459Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "a728b19f-d793-415b-982d-1dbdd06ec34c",
+      "timestamp": "2026-04-30T15:17:02.460Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "10330d21-8769-417e-be4e-2324fb3e2259",
+      "timestamp": "2026-04-30T15:16:02.456Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "9625239b-e056-422d-a30f-723736074f55",
+      "timestamp": "2026-04-30T15:15:02.445Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "f01427de-a3dc-4cb1-8667-40e62f1191b0",
+      "timestamp": "2026-04-30T15:14:02.449Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "4c7c41ba-0c29-4df2-9587-ce14d55fd368",
+      "timestamp": "2026-04-30T15:13:02.440Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "42f61c27-9a48-4aac-ac35-851353c6bd8e",
+      "timestamp": "2026-04-30T15:12:02.443Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "b01ec0a9-e813-4462-ae6e-7e5bf10a8e99",
+      "timestamp": "2026-04-30T15:11:02.443Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "c07196a4-0afd-43aa-872f-7099b814d618",
+      "timestamp": "2026-04-30T15:10:50.448Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "4ca9d1cf-5c67-4568-9d62-cd784da4acb3",
+      "timestamp": "2026-04-30T15:10:47.450Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "400d810b-0c3f-4a71-99d9-ea97f8a10c74",
+      "timestamp": "2026-04-30T15:10:44.446Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "94283518-229d-4d14-8890-6ddfa6fa80dc",
+      "timestamp": "2026-04-30T15:10:41.449Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "baffa0a6-9b1a-495e-b222-e9a578ebb604",
+      "timestamp": "2026-04-30T15:10:38.444Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "bc9f5e5a-3305-40c9-ab83-c0b946f07f17",
+      "timestamp": "2026-04-30T15:10:35.447Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "06d859bf-4ac5-4ef0-8992-4e00cc847a92",
+      "timestamp": "2026-04-30T15:10:32.437Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "92880976-f813-4017-b46c-bd3ebbef5488",
+      "timestamp": "2026-04-30T15:10:29.456Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "bc419835-8501-4665-a796-9db9579461cb",
+      "timestamp": "2026-04-30T15:10:26.447Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "52889aba-9f5d-4ca1-a5b6-e7e489495bd6",
+      "timestamp": "2026-04-30T15:10:23.453Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "6306b183-4031-4975-948c-3f419b9cdb85",
+      "timestamp": "2026-04-30T15:10:20.455Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "580cb102-eb75-4309-8df8-73e463c5c934",
+      "timestamp": "2026-04-30T15:10:17.456Z",
+      "actorId": "client",
+      "action": "instance.refreshQr",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao conectar instância: fetch failed"
+      }
+    },
+    {
+      "id": "243375dd-de24-4db9-a8a4-2a69a8b061e0",
+      "timestamp": "2026-04-30T15:10:17.454Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "afe17aa2-39d5-43ce-9aad-361e93eb1979",
+      "timestamp": "2026-04-30T15:10:14.447Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "97529570-7625-4a2c-b758-e087e78d2a73",
+      "timestamp": "2026-04-30T15:10:11.454Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "bdd09ba7-db81-4820-b026-df1d9609dbf1",
+      "timestamp": "2026-04-30T15:10:08.456Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "d21a37a2-e53b-4e6f-859c-a3d6c640164b",
+      "timestamp": "2026-04-30T15:10:05.443Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "d497001a-683c-4dc1-b817-5519deacaaf2",
+      "timestamp": "2026-04-30T15:10:02.443Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
       "id": "516aa204-9d9f-4294-b83d-83fe049b0740",
       "timestamp": "2026-04-30T15:09:59.451Z",
       "actorId": "client",
