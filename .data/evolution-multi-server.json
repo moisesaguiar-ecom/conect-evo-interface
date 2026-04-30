@@ -1,0 +1,82 @@
+{
+  "servers": [
+    {
+      "id": "default",
+      "name": "Servidor Padrão",
+      "baseUrl": "http://localhost:8080",
+      "apiKey": "",
+      "status": "active",
+      "priority": 1,
+      "createdAt": "2026-04-30T15:09:47.025Z",
+      "updatedAt": "2026-04-30T15:09:47.025Z"
+    }
+  ],
+  "bindings": [],
+  "auditLogs": [
+    {
+      "id": "516aa204-9d9f-4294-b83d-83fe049b0740",
+      "timestamp": "2026-04-30T15:09:59.451Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "474fbebd-cb0a-493c-984e-eda1466ea8ca",
+      "timestamp": "2026-04-30T15:09:56.443Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "12832985-53e3-4c71-9d84-2d5325b3af91",
+      "timestamp": "2026-04-30T15:09:53.447Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "e4fe2538-61f1-4499-bf95-d8f12f43b1c8",
+      "timestamp": "2026-04-30T15:09:50.103Z",
+      "actorId": "client",
+      "action": "instance.connectionState",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao verificar estado da conexão: fetch failed"
+      }
+    },
+    {
+      "id": "5d4a08f7-c693-4b60-90e3-07467fb2068c",
+      "timestamp": "2026-04-30T15:09:47.086Z",
+      "actorId": "client",
+      "action": "instance.create",
+      "clientId": null,
+      "serverId": "unknown",
+      "instanceName": "teste",
+      "result": "failure",
+      "metadata": {
+        "error": "Erro ao criar instância: fetch failed"
+      }
+    }
+  ]
+}

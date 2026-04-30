@@ -4,16 +4,21 @@
  */
 
 const { createInstance, extractQRCodeBase64 } = require('../lib/evolution-api.js');
+const { parseBody, setCorsHeaders, handleOptions } = require('../lib/http');
+const { isAdminRequest } = require('../lib/auth');
+const { upsertBinding } = require('../lib/domain-store');
+const {
+  trackQrRequest,
+  trackQrSuccess,
+  trackQrFailure,
+  writeAudit
+} = require('../lib/observability');
 
 module.exports = async (req, res) => {
-  // Configurar CORS
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  setCorsHeaders(res);
 
-  // Handle preflight
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+  if (handleOptions(req, res)) {
+    return;
   }
 
   if (req.method !== 'POST') {
@@ -21,30 +26,86 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { instanceName } = req.body;
+    const startedAt = Date.now();
+    const body = parseBody(req);
+    const {
+      instanceName,
+      clientId,
+      serverId,
+      accessToken
+    } = body;
 
     if (!instanceName) {
       return res.status(400).json({ error: 'instanceName é obrigatório' });
     }
 
-    // Criar instância na Evolution API
-    const result = await createInstance(instanceName);
+    // serverId explícito só é permitido para admin.
+    const context = {
+      clientId,
+      accessToken
+    };
 
-    // Extrair base64 do QR code
+    if (serverId && isAdminRequest(req)) {
+      context.serverId = serverId;
+    }
+
+    const { data: result, server } = await createInstance(instanceName, context);
+    trackQrRequest(server.id);
+
     const qrCodeBase64 = extractQRCodeBase64(result);
+    const state = result.instance?.status || 'connecting';
 
-    // Retornar apenas o base64 para o frontend
+    upsertBinding({
+      clientId: clientId || null,
+      instanceName,
+      serverId: server.id,
+      lastConnectionState: state,
+      updatedBy: isAdminRequest(req) ? 'admin' : 'client'
+    });
+
+    trackQrSuccess(server.id, Date.now() - startedAt);
+    writeAudit({
+      actorId: isAdminRequest(req) ? 'admin' : 'client',
+      action: 'instance.create',
+      clientId: clientId || null,
+      serverId: server.id,
+      instanceName,
+      result: 'success',
+      metadata: {
+        status: state
+      }
+    });
+
     return res.status(200).json({
       success: true,
+      server: {
+        id: server.id,
+        name: server.name,
+        baseUrl: server.baseUrl
+      },
       instance: {
         instanceName: result.instance?.instanceName || instanceName,
         instanceId: result.instance?.instanceId,
-        status: result.instance?.status || 'connecting'
+        status: state
       },
       qrCodeBase64: qrCodeBase64
     });
 
   } catch (error) {
+    const body = parseBody(req);
+    const fallbackServerId = body.serverId || 'unknown';
+    trackQrFailure(fallbackServerId, error.message);
+    writeAudit({
+      actorId: isAdminRequest(req) ? 'admin' : 'client',
+      action: 'instance.create',
+      clientId: body.clientId || null,
+      serverId: fallbackServerId,
+      instanceName: body.instanceName || null,
+      result: 'failure',
+      metadata: {
+        error: error.message
+      }
+    });
     console.error('Erro ao criar instância:', error);
     return res.status(500).json({
       error: 'Erro ao criar instância',

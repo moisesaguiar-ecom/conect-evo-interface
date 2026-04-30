@@ -53,15 +53,16 @@ module.exports = async (req, res) => {
             position: relative;
             margin-bottom: 1rem;
         }
-        input {
+        input, select {
             width: 100%;
             padding: 0.875rem 1rem;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             font-size: 1rem;
             transition: border-color 0.3s, box-shadow 0.3s;
+            background: #fff;
         }
-        input:focus {
+        input:focus, select:focus {
             outline: none;
             border-color: #25D366;
             box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
@@ -91,6 +92,32 @@ module.exports = async (req, res) => {
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
+        }
+        .secondary-button {
+            margin-top: 0.75rem;
+            background: #1f6feb;
+        }
+        .secondary-button:hover:not(:disabled) {
+            background: #1b61d1;
+            box-shadow: 0 4px 12px rgba(31, 111, 235, 0.35);
+        }
+        .admin-panel {
+            display: none;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #ececec;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .admin-badge {
+            display: inline-block;
+            margin-bottom: 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1f6feb;
+            background: #eaf2ff;
+            border-radius: 100px;
+            padding: 0.2rem 0.6rem;
         }
         #qrcode {
             margin-top: 1.5rem;
@@ -197,7 +224,22 @@ module.exports = async (req, res) => {
             </svg>
         </div>
         <h1>WhatsApp</h1>
-        <p class="subtitle">Conecte seu WhatsApp à Evolution API</p>
+        <p class="subtitle">Conecte seu WhatsApp com servidor Evolution selecionado</p>
+
+        <div id="adminPanel" class="admin-panel">
+            <span class="admin-badge">MODO ADMIN</span>
+            <div class="input-group">
+                <input type="text" id="clientId" placeholder="ID do cliente (opcional)">
+            </div>
+            <div class="input-group">
+                <select id="serverId">
+                    <option value="">Servidor padrão</option>
+                </select>
+            </div>
+            <button id="shareLinkButton" class="secondary-button" onclick="generateClientLink()">
+                Gerar link para cliente
+            </button>
+        </div>
 
         <div class="input-group">
             <input type="text" id="instanceName" placeholder="Nome da instância (ex: minha-loja)">
@@ -228,6 +270,22 @@ module.exports = async (req, res) => {
         let timeLeft = 30;
         let currentInstanceName = '';
         let isConnected = false;
+        let activeServerId = '';
+        let clientId = '';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const adminMode = urlParams.get('admin') === '1';
+        const adminToken = urlParams.get('adminToken') || '';
+        const accessToken = urlParams.get('token') || '';
+
+        function adminHeaders() {
+            if (!adminToken) {
+                return {};
+            }
+            return {
+                Authorization: 'Bearer ' + adminToken
+            };
+        }
 
         function showStatus(message, isError = false) {
             const statusEl = document.getElementById('status');
@@ -255,8 +313,94 @@ module.exports = async (req, res) => {
 
             // Mostrar tela de sucesso
             const connectedScreen = document.getElementById('connected-screen');
-            document.getElementById('connected-instance').textContent = instanceName;
+            const serverLabel = activeServerId ? ' [' + activeServerId + ']' : '';
+            document.getElementById('connected-instance').textContent = instanceName + serverLabel;
             connectedScreen.style.display = 'flex';
+        }
+
+        async function loadServersForAdmin() {
+            if (!adminMode || !adminToken) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/servers', {
+                    method: 'GET',
+                    headers: adminHeaders()
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || data.error || 'Falha ao carregar servidores');
+                }
+
+                const select = document.getElementById('serverId');
+                select.innerHTML = '<option value="">Servidor padrão</option>';
+                data.servers.forEach(function(server) {
+                    const option = document.createElement('option');
+                    option.value = server.id;
+                    option.textContent = server.name + ' (' + server.id + ')';
+                    select.appendChild(option);
+                });
+
+                const serverParam = urlParams.get('serverId');
+                if (serverParam) {
+                    select.value = serverParam;
+                    activeServerId = serverParam;
+                }
+            } catch (error) {
+                showStatus('Não foi possível carregar os servidores de admin.', true);
+            }
+        }
+
+        async function generateClientLink() {
+            if (!adminMode || !adminToken) {
+                showStatus('Modo admin não habilitado.', true);
+                return;
+            }
+
+            const instanceName = document.getElementById('instanceName').value.trim();
+            const chosenServerId = document.getElementById('serverId').value;
+            const chosenClientId = document.getElementById('clientId').value.trim();
+
+            if (!instanceName || !chosenServerId) {
+                showStatus('Preencha instância e servidor para gerar o link.', true);
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/client-binding', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...adminHeaders()
+                    },
+                    body: JSON.stringify({
+                        clientId: chosenClientId || null,
+                        instanceName: instanceName,
+                        serverId: chosenServerId
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || data.error || 'Falha ao gerar link');
+                }
+
+                const encodedInstance = encodeURIComponent(instanceName);
+                const encodedServerId = encodeURIComponent(chosenServerId);
+                const encodedClientId = encodeURIComponent(chosenClientId || '');
+                const encodedToken = encodeURIComponent(data.accessToken);
+                const link = window.location.origin
+                    + '/?instance=' + encodedInstance
+                    + '&serverId=' + encodedServerId
+                    + '&clientId=' + encodedClientId
+                    + '&token=' + encodedToken;
+
+                await navigator.clipboard.writeText(link);
+                showStatus('Link do cliente copiado para a área de transferência.', false);
+            } catch (error) {
+                showStatus('Erro ao gerar link: ' + error.message, true);
+            }
         }
 
         async function checkConnectionStatus(instanceName) {
@@ -268,7 +412,12 @@ module.exports = async (req, res) => {
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify({ instanceName: instanceName }),
+                    body: JSON.stringify({
+                        instanceName: instanceName,
+                        serverId: activeServerId || null,
+                        clientId: clientId || null,
+                        accessToken: accessToken || null
+                    }),
                 });
 
                 const data = await response.json();
@@ -284,6 +433,8 @@ module.exports = async (req, res) => {
 
         async function generateQRCode() {
             const instanceName = document.getElementById('instanceName').value.trim();
+            const selectedServerId = document.getElementById('serverId') ? document.getElementById('serverId').value : '';
+            const selectedClientId = document.getElementById('clientId') ? document.getElementById('clientId').value.trim() : '';
 
             if (!instanceName) {
                 showStatus('Por favor, insira o nome da instância.', true);
@@ -292,6 +443,8 @@ module.exports = async (req, res) => {
 
             // Limpar nome da instância (remover espaços e caracteres especiais)
             currentInstanceName = instanceName.replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
+            activeServerId = selectedServerId || urlParams.get('serverId') || '';
+            clientId = selectedClientId || urlParams.get('clientId') || '';
             isConnected = false;
 
             // Resetar interface
@@ -336,11 +489,20 @@ module.exports = async (req, res) => {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
+                        ...adminHeaders()
                     },
-                    body: JSON.stringify({ instanceName: instanceName }),
+                    body: JSON.stringify({
+                        instanceName: instanceName,
+                        serverId: activeServerId || null,
+                        clientId: clientId || null,
+                        accessToken: accessToken || null
+                    }),
                 });
 
                 const data = await response.json();
+                if (data.server && data.server.id) {
+                    activeServerId = data.server.id;
+                }
 
                 if (!response.ok) {
                     throw new Error(data.message || data.error || 'Erro na resposta do servidor');
@@ -392,8 +554,16 @@ module.exports = async (req, res) => {
             }
         });
 
+        if (adminMode) {
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+
+        if (urlParams.get('clientId')) {
+            document.getElementById('clientId').value = urlParams.get('clientId');
+            clientId = urlParams.get('clientId');
+        }
+
         // Auto-preencher nome da instância via URL (?instance=nome)
-        const urlParams = new URLSearchParams(window.location.search);
         const instanceParam = urlParams.get('instance');
         if (instanceParam) {
             const cleanedName = instanceParam.replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
@@ -401,6 +571,16 @@ module.exports = async (req, res) => {
             document.getElementById('instanceName').readOnly = true;
             document.getElementById('instanceName').style.backgroundColor = '#f5f5f5';
         }
+
+        if (accessToken) {
+            const serverFromQuery = urlParams.get('serverId');
+            if (serverFromQuery) {
+                activeServerId = serverFromQuery;
+            }
+            showStatus('Link seguro carregado. Você já está vinculado ao servidor correto.', false);
+        }
+
+        loadServersForAdmin();
     </script>
 </body>
 </html>`;

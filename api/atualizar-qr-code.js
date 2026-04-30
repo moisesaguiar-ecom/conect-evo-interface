@@ -4,16 +4,21 @@
  */
 
 const { connectInstance, extractQRCodeBase64 } = require('../lib/evolution-api.js');
+const { parseBody, setCorsHeaders, handleOptions } = require('../lib/http');
+const { isAdminRequest } = require('../lib/auth');
+const { upsertBinding } = require('../lib/domain-store');
+const {
+  trackQrRequest,
+  trackQrSuccess,
+  trackQrFailure,
+  writeAudit
+} = require('../lib/observability');
 
 module.exports = async (req, res) => {
-  // Configurar CORS
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  setCorsHeaders(res);
 
-  // Handle preflight
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+  if (handleOptions(req, res)) {
+    return;
   }
 
   if (req.method !== 'POST') {
@@ -21,24 +26,70 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { instanceName } = req.body;
+    const startedAt = Date.now();
+    const body = parseBody(req);
+    const {
+      instanceName,
+      clientId,
+      serverId,
+      accessToken
+    } = body;
 
     if (!instanceName) {
       return res.status(400).json({ error: 'instanceName é obrigatório' });
     }
 
-    // Conectar à instância existente e obter QR code
-    const result = await connectInstance(instanceName);
+    const context = {
+      clientId,
+      accessToken
+    };
+    if (serverId && isAdminRequest(req)) {
+      context.serverId = serverId;
+    }
 
-    // Extrair base64 do QR code
+    const { data: result, server } = await connectInstance(instanceName, context);
+    trackQrRequest(server.id);
+
     const qrCodeBase64 = extractQRCodeBase64(result);
+    upsertBinding({
+      clientId: clientId || null,
+      instanceName,
+      serverId: server.id,
+      updatedBy: isAdminRequest(req) ? 'admin' : 'client'
+    });
+    trackQrSuccess(server.id, Date.now() - startedAt);
+    writeAudit({
+      actorId: isAdminRequest(req) ? 'admin' : 'client',
+      action: 'instance.refreshQr',
+      clientId: clientId || null,
+      serverId: server.id,
+      instanceName,
+      result: 'success'
+    });
 
     return res.status(200).json({
       success: true,
+      server: {
+        id: server.id,
+        name: server.name
+      },
       qrCodeBase64: qrCodeBase64
     });
 
   } catch (error) {
+    const body = parseBody(req);
+    trackQrFailure(body.serverId || 'unknown', error.message);
+    writeAudit({
+      actorId: isAdminRequest(req) ? 'admin' : 'client',
+      action: 'instance.refreshQr',
+      clientId: body.clientId || null,
+      serverId: body.serverId || 'unknown',
+      instanceName: body.instanceName || null,
+      result: 'failure',
+      metadata: {
+        error: error.message
+      }
+    });
     console.error('Erro ao atualizar QR code:', error);
     return res.status(500).json({
       error: 'Erro ao atualizar QR code',

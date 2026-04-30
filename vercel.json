@@ -24,6 +24,18 @@
       "dest": "/api/connection-state.js"
     },
     {
+      "src": "/api/servers",
+      "dest": "/api/servers.js"
+    },
+    {
+      "src": "/api/admin/client-binding",
+      "dest": "/api/admin-client-binding.js"
+    },
+    {
+      "src": "/api/observability",
+      "dest": "/api/observability.js"
+    },
+    {
       "src": "/",
       "dest": "/api/index.js"
     },

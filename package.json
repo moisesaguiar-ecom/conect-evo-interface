@@ -4,9 +4,11 @@
   "description": "Frontend para gerenciamento de instancias Evolution API",
   "main": "api/index.js",
   "scripts": {
-    "dev": "vercel dev",
+    "dev": "node local-dev-server.js",
+    "dev:vercel": "vercel dev",
     "build": "echo 'No build required'",
-    "start": "vercel dev"
+    "start": "node local-dev-server.js",
+    "start:vercel": "vercel dev"
   },
   "dependencies": {
     "node-fetch": "^2.7.0"
