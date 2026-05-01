@@ -71,17 +71,21 @@ module.exports = async (req, res) => {
       accessToken
     });
   } catch (error) {
-    writeAudit({
-      actorId: 'admin',
-      action: 'binding.upsert',
-      clientId: null,
-      serverId: null,
-      instanceName: null,
-      result: 'failure',
-      metadata: {
-        error: error.message
-      }
-    });
+    try {
+      writeAudit({
+        actorId: 'admin',
+        action: 'binding.upsert',
+        clientId: null,
+        serverId: null,
+        instanceName: null,
+        result: 'failure',
+        metadata: {
+          error: error.message
+        }
+      });
+    } catch (_) {
+      // Evita segunda falha ao persistir auditoria no serverless sem /tmp válido etc.
+    }
     return res.status(500).json({
       success: false,
       error: 'Falha ao salvar vínculo',
