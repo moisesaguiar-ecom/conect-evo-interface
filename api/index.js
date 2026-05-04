@@ -478,7 +478,10 @@ module.exports = async (req, res) => {
         document.getElementById('generateButton').style.display = 'block';
         hideStatus();
 
-        await fetchAndDisplayQRCode(currentInstanceName, true);
+        // Se veio via link (instanceParam), assume instância já existe e apenas atualiza/conecta.
+        // Caso contrário (modo livre), cria a instância na primeira vez.
+        const isInitial = !instanceParam;
+        await fetchAndDisplayQRCode(currentInstanceName, isInitial);
 
         clearInterval(statusCheckInterval);
         statusCheckInterval = setInterval(() => checkConnectionStatus(currentInstanceName), 3000);

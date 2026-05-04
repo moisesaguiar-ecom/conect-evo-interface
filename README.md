@@ -60,13 +60,21 @@ vercel
 4. Escaneie o QR Code com o WhatsApp.
 5. Aguarde a confirmação de conexão (tela verde com "WhatsApp Conectado!").
 
+
+
+## http://localhost:3000/?admin=1&adminToken=45f4a65ds4s54f56as4agfas45a6f
+
+
+
 ### Link com Nome Pré-preenchido
 
 Você pode enviar um link com o nome da instância já preenchido via parâmetro URL:
 
+
 ```
 https://seu-site.vercel.app/?instance=nome-do-cliente
 ```
+
 
 Exemplo: `https://seu-site.vercel.app/?instance=loja-joao`
 

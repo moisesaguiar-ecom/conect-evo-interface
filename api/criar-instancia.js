@@ -3,7 +3,7 @@
  * Cria uma nova instância na Evolution API
  */
 
-const { createInstance, extractQRCodeBase64 } = require('../lib/evolution-api.js');
+const { createInstance, connectInstance, extractQRCodeBase64 } = require('../lib/evolution-api.js');
 const { parseBody, setCorsHeaders, handleOptions } = require('../lib/http');
 const { isAdminRequest } = require('../lib/auth');
 const { upsertBinding } = require('../lib/domain-store');
@@ -49,7 +49,22 @@ module.exports = async (req, res) => {
       context.serverId = serverId;
     }
 
-    const { data: result, server } = await createInstance(instanceName, context);
+    let result;
+    let server;
+    let didFallbackToConnect = false;
+    try {
+      ({ data: result, server } = await createInstance(instanceName, context));
+    } catch (err) {
+      const msg = String(err && err.message ? err.message : err);
+      const isNameAlreadyInUse = msg.includes('403') && msg.toLowerCase().includes('already in use');
+      if (!isNameAlreadyInUse) {
+        throw err;
+      }
+
+      didFallbackToConnect = true;
+      ({ data: result, server } = await connectInstance(instanceName, context));
+    }
+
     trackQrRequest(server.id);
 
     const qrCodeBase64 = extractQRCodeBase64(result);
@@ -72,7 +87,8 @@ module.exports = async (req, res) => {
       instanceName,
       result: 'success',
       metadata: {
-        status: state
+        status: state,
+        fallback: didFallbackToConnect ? 'connect' : null
       }
     });
 
