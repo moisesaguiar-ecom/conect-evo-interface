@@ -3,7 +3,7 @@
  * Atualiza o QR code de uma instância existente
  */
 
-const { connectInstance, extractQRCodeBase64 } = require('../lib/evolution-api.js');
+const { connectInstance, createInstance, extractQRCodeBase64 } = require('../lib/evolution-api.js');
 const { parseBody, setCorsHeaders, handleOptions } = require('../lib/http');
 const { isAdminRequest } = require('../lib/auth');
 const { upsertBinding } = require('../lib/domain-store');
@@ -47,7 +47,21 @@ module.exports = async (req, res) => {
       context.serverId = serverId;
     }
 
-    const { data: result, server } = await connectInstance(instanceName, context);
+    let result;
+    let server;
+    let didFallbackToCreate = false;
+    try {
+      ({ data: result, server } = await connectInstance(instanceName, context));
+    } catch (err) {
+      const msg = String(err && err.message ? err.message : err);
+      const isNotFound = msg.includes('404') && msg.toLowerCase().includes('does not exist');
+      if (!isNotFound) {
+        throw err;
+      }
+
+      didFallbackToCreate = true;
+      ({ data: result, server } = await createInstance(instanceName, context));
+    }
     trackQrRequest(server.id);
 
     const qrCodeBase64 = extractQRCodeBase64(result);
@@ -64,7 +78,10 @@ module.exports = async (req, res) => {
       clientId: clientId || null,
       serverId: server.id,
       instanceName,
-      result: 'success'
+      result: 'success',
+      metadata: {
+        fallback: didFallbackToCreate ? 'create' : null
+      }
     });
 
     return res.status(200).json({
